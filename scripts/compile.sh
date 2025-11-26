@@ -27,7 +27,14 @@ setup()
 			out_dir="$out_dir/macOS/x86_64"
 		fi
 	elif [ $os = "Linux" ]; then
-		out_dir="$out_dir/linux"
+
+        if [ $arch = 'aarch64' ]; then 
+            out_dir="$out_dir/linux/aarch64"
+            conan_setting_arch='armv8'
+        else
+            out_dir="$out_dir/linux"
+        fi
+
 	else
 		echo "compiling on $os is not supported"
 		exit 1
