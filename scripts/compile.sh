@@ -5,7 +5,7 @@
 os="$(uname -s)"
 arch="$(uname -m)"
 out_dir="$(realpath .)/src/latex2sympy/lib"
-conan_setting_arch=$arch
+conan_setting_arch=armv8
 generator="Unix Makefiles"
 should_clean=true
 
@@ -64,7 +64,7 @@ compile()
 	echo ''
 	echo "generate and compile cpp parser (os: $os, arch: $arch, generator: $generator, conan_setting_arch: $conan_setting_arch, out_dir: $out_dir)..."
 	cd build
-	cmake .. -G "$generator" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$out_dir" -DCONAN_SETTING_ARCH="$conan_setting_arch"
+	cmake .. -G "$generator" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$out_dir" -DCONAN_SETTING_ARCH="$conan_setting_arch" -DCONAN_SETTING_COMPILER_VERSION='14'
 	make install
 	echo 'cpp parser generated and compiled'
 

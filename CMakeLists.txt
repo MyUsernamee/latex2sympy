@@ -38,7 +38,7 @@ conan_cmake_run(REQUIRES jsoncpp/1.9.5
 				BASIC_SETUP
 				BUILD missing
 				ARCH ${CONAN_SETTING_ARCH}
-				SETTINGS arch_build=${CONAN_SETTING_ARCH})
+				SETTINGS arch_build=${CONAN_SETTING_ARCH} compiler.version=14)
 
 # compile antlr and cpp lexer and parser
 # ----------------------------------------------------------------------------------------
