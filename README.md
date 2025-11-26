@@ -34,6 +34,20 @@ Run `compile.sh` on an M1 Mac
 ### macOS x86_64
 Run `compile.sh` on an Intel Mac, or inside a "Rosetta" Terminal on an M1 Mac
 
+### Linux aarch64
+
+Please make sure you have:
+
+```
+g++-14
+python dev files (python-devel or simmilar)
+cmake
+make
+```
+
+Then you can run `CXX=/bin/g++-14 sh scripts/compile.sh`.
+Build results will be placed in src/latex2sympy/lib/linux/aarch64
+
 ### azure-functions-python / Debian GNU / Linux 11
 
 1. Use docker to get the azure function image from https://hub.docker.com/_/microsoft-azure-functions-python, e.g. `mcr.microsoft.com/azure-functions/python:4-python3.11`
